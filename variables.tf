@@ -73,10 +73,10 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.application_flexible_federated_identity_credentials : (
-        v.description == null || (length(v.description) <= 600)
+        v.description == null || (length(v.description) >= 0 && length(v.description) <= 600)
       )
     ])
-    error_message = "must be at most 600 characters"
+    error_message = "must be between 0 and 600 characters"
   }
 }
 
